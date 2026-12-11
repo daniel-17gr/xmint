@@ -1,0 +1,433 @@
+/* xmint native Linux Mint GTK3 stylesheet.
+ * Uses strictly GTK3 theme semantic variables so the UI integrates seamlessly
+ * with both Mint-Y (Light) and Mint-Y-Dark without hardcoded palettes.
+ */
+
+window.xmint-popup {
+    background-color: @theme_bg_color;
+    color: @theme_fg_color;
+}
+
+.xmint-frame {
+    background-color: @theme_bg_color;
+    border: 1px solid @borders;
+}
+
+/* Top search bar (acts as the clean top edge of the undecorated popup) */
+.xmint-topbar {
+    background-color: @theme_base_color;
+    border-bottom: 1px solid @borders;
+    padding: 6px 8px;
+}
+
+entry.xmint-search-entry {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    padding: 4px 4px;
+    min-height: 26px;
+}
+
+entry.xmint-search-entry:focus {
+    border: none;
+    box-shadow: none;
+}
+
+.xmint-search-placeholder {
+    color: @insensitive_fg_color;
+}
+
+/* Compact flat toolbar icon buttons */
+button.xmint-tool-btn {
+    padding: 4px 6px;
+    min-height: 24px;
+    min-width: 24px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+}
+
+button.xmint-tool-btn:hover {
+    background-color: alpha(@theme_fg_color, 0.08);
+}
+
+button.xmint-tool-btn:active,
+button.xmint-tool-btn:checked {
+    background-color: alpha(@theme_selected_bg_color, 0.16);
+    color: @theme_selected_bg_color;
+}
+
+button.xmint-filter-btn {
+    padding: 3px 7px;
+    min-height: 24px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+}
+
+button.xmint-filter-btn:hover {
+    background-color: alpha(@theme_fg_color, 0.08);
+}
+
+button.xmint-filter-btn.xmint-filter-active {
+    background-color: alpha(@theme_selected_bg_color, 0.14);
+    color: @theme_selected_bg_color;
+}
+
+.xmint-filter-label {
+    font-size: 0.88em;
+    font-weight: 600;
+}
+
+/* Contextual inline status pills (only visible when paused or stack active) */
+button.xmint-pill-paused {
+    background-color: alpha(@warning_color, 0.16);
+    background-image: none;
+    color: @warning_color;
+    border: 1px solid alpha(@warning_color, 0.40);
+    border-radius: 10px;
+    padding: 1px 8px;
+    min-height: 20px;
+    font-size: 0.84em;
+    font-weight: 600;
+    box-shadow: none;
+}
+
+button.xmint-pill-paused:hover {
+    background-color: alpha(@warning_color, 0.25);
+}
+
+button.xmint-pill-stack {
+    background-color: alpha(@theme_selected_bg_color, 0.15);
+    background-image: none;
+    color: @theme_selected_bg_color;
+    border: 1px solid alpha(@theme_selected_bg_color, 0.38);
+    border-radius: 10px;
+    padding: 1px 8px;
+    min-height: 20px;
+    font-size: 0.84em;
+    font-weight: 600;
+    box-shadow: none;
+}
+
+button.xmint-pill-stack:hover {
+    background-color: alpha(@theme_selected_bg_color, 0.24);
+}
+
+/* Filter popover menu */
+popover.xmint-popover {
+    padding: 4px;
+}
+
+button.xmint-popover-item {
+    padding: 5px 10px;
+    min-height: 24px;
+    border-radius: 4px;
+    border: none;
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+}
+
+button.xmint-popover-item:hover {
+    background-color: alpha(@theme_fg_color, 0.08);
+}
+
+button.xmint-popover-item.xmint-popover-selected {
+    background-color: alpha(@theme_selected_bg_color, 0.14);
+    color: @theme_selected_bg_color;
+    font-weight: 600;
+}
+
+/* Main split list */
+scrolledwindow.xmint-list-scroll {
+    background-color: @theme_base_color;
+}
+
+list.xmint-list {
+    background-color: @theme_base_color;
+    padding: 4px 0px;
+}
+
+list.xmint-list row.xmint-row {
+    padding: 6px 10px;
+    margin: 1px 6px;
+    border-radius: 5px;
+    background-color: transparent;
+    color: @theme_fg_color;
+    transition: none;
+}
+
+list.xmint-list row.xmint-row:hover {
+    background-color: alpha(@theme_fg_color, 0.06);
+}
+
+list.xmint-list row.xmint-row:selected {
+    background-color: @theme_selected_bg_color;
+    color: @theme_selected_fg_color;
+}
+
+.xmint-row-text {
+    color: @theme_fg_color;
+}
+
+list.xmint-list row.xmint-row:selected .xmint-row-text {
+    color: @theme_selected_fg_color;
+}
+
+.xmint-alias-tag {
+    background-color: alpha(@theme_selected_bg_color, 0.14);
+    color: @theme_selected_bg_color;
+    border-radius: 3px;
+    padding: 0px 5px;
+    font-size: 0.84em;
+    font-weight: 600;
+}
+
+list.xmint-list row.xmint-row:selected .xmint-alias-tag {
+    background-color: alpha(@theme_selected_fg_color, 0.22);
+    color: @theme_selected_fg_color;
+}
+
+.xmint-stack-badge {
+    background-color: alpha(@theme_selected_bg_color, 0.18);
+    color: @theme_selected_bg_color;
+    border-radius: 3px;
+    padding: 0px 4px;
+    font-size: 0.80em;
+    font-weight: 700;
+}
+
+list.xmint-list row.xmint-row:selected .xmint-stack-badge {
+    background-color: alpha(@theme_selected_fg_color, 0.25);
+    color: @theme_selected_fg_color;
+}
+
+.xmint-row-pin {
+    color: @theme_selected_bg_color;
+    opacity: 0.85;
+}
+
+list.xmint-list row.xmint-row:selected .xmint-row-pin {
+    color: @theme_selected_fg_color;
+    opacity: 0.95;
+}
+
+.xmint-row-meta {
+    color: @insensitive_fg_color;
+    font-size: 0.84em;
+}
+
+list.xmint-list row.xmint-row:selected .xmint-row-meta {
+    color: alpha(@theme_selected_fg_color, 0.82);
+}
+
+.xmint-row-index {
+    color: alpha(@theme_fg_color, 0.30);
+    font-size: 0.80em;
+    min-width: 11px;
+}
+
+list.xmint-list row.xmint-row:selected .xmint-row-index {
+    color: alpha(@theme_selected_fg_color, 0.70);
+}
+
+.xmint-row-thumb {
+    border-radius: 3px;
+}
+
+/* Split divider between list and preview inspector */
+.xmint-vsep {
+    background-color: @borders;
+    min-width: 1px;
+}
+
+/* Right inspector preview pane */
+.xmint-preview-pane {
+    background-color: @theme_bg_color;
+}
+
+.xmint-preview-pane undershoot.top,
+.xmint-preview-pane undershoot.bottom,
+.xmint-preview-pane undershoot.left,
+.xmint-preview-pane undershoot.right {
+    background-image: none;
+    background-color: transparent;
+}
+
+textview.xmint-preview-text,
+textview.xmint-preview-text text {
+    background-color: transparent;
+    color: @theme_fg_color;
+}
+
+textview.xmint-mono,
+textview.xmint-mono text,
+.xmint-mono {
+    font-family: monospace;
+    font-size: 0.92em;
+}
+
+.xmint-preview-meta {
+    padding: 6px 12px;
+    border-top: 1px solid alpha(@borders, 0.75);
+    color: @insensitive_fg_color;
+    font-size: 0.84em;
+}
+
+.xmint-preview-image-box {
+    background-color: mix(@theme_bg_color, @theme_fg_color, 0.04);
+    border: 1px solid alpha(@borders, 0.65);
+    border-radius: 4px;
+    padding: 8px;
+}
+
+/* Color inspector format rows */
+button.xmint-color-row {
+    padding: 6px 10px;
+    border-radius: 4px;
+    border: 1px solid alpha(@borders, 0.70);
+    background-color: @theme_base_color;
+    background-image: none;
+    box-shadow: none;
+}
+
+button.xmint-color-row:hover {
+    border-color: @theme_selected_bg_color;
+    background-color: mix(@theme_base_color, @theme_selected_bg_color, 0.06);
+}
+
+.xmint-color-key {
+    color: @insensitive_fg_color;
+    font-size: 0.82em;
+    font-weight: 600;
+    min-width: 34px;
+}
+
+.xmint-color-val {
+    color: @theme_fg_color;
+    font-family: monospace;
+    font-size: 0.92em;
+}
+
+.xmint-color-hint {
+    color: @insensitive_fg_color;
+    font-size: 0.80em;
+}
+
+/* Files preview list */
+.xmint-file-row {
+    padding: 5px 8px;
+    border-radius: 4px;
+}
+
+.xmint-file-row:hover {
+    background-color: alpha(@theme_fg_color, 0.05);
+}
+
+.xmint-file-name {
+    color: @theme_fg_color;
+    font-weight: 500;
+}
+
+.xmint-file-dir {
+    color: @insensitive_fg_color;
+    font-size: 0.84em;
+}
+
+.xmint-file-missing {
+    color: @warning_color;
+    font-size: 0.80em;
+    font-weight: 600;
+}
+
+/* Subviews (Transform & Inline Edit) */
+.xmint-subbar {
+    background-color: @theme_base_color;
+    border-bottom: 1px solid @borders;
+    padding: 5px 8px;
+}
+
+.xmint-subbar-title {
+    font-weight: 600;
+    color: @theme_fg_color;
+}
+
+.xmint-section-label {
+    color: @insensitive_fg_color;
+    font-size: 0.82em;
+    font-weight: 600;
+}
+
+.xmint-transform-name {
+    color: @theme_fg_color;
+    font-weight: 500;
+}
+
+.xmint-transform-desc {
+    color: @insensitive_fg_color;
+    font-size: 0.82em;
+}
+
+list.xmint-list row.xmint-row:selected .xmint-transform-name {
+    color: @theme_selected_fg_color;
+}
+
+list.xmint-list row.xmint-row:selected .xmint-transform-desc {
+    color: alpha(@theme_selected_fg_color, 0.80);
+}
+
+.xmint-error-label {
+    color: @error_color;
+    font-size: 0.86em;
+}
+
+textview.xmint-edit-text,
+textview.xmint-edit-text text {
+    background-color: @theme_base_color;
+    color: @theme_fg_color;
+}
+
+/* Empty states */
+.xmint-empty-icon {
+    opacity: 0.35;
+}
+
+.xmint-empty-title {
+    color: @insensitive_fg_color;
+    font-weight: 600;
+}
+
+.xmint-empty-subtitle {
+    color: alpha(@theme_fg_color, 0.45);
+    font-size: 0.88em;
+}
+
+/* Bottom contextual shortcut hint strip */
+.xmint-footer {
+    background-color: @theme_bg_color;
+    border-top: 1px solid @borders;
+    padding: 4px 10px;
+    min-height: 22px;
+}
+
+.xmint-footer-label {
+    color: @insensitive_fg_color;
+    font-size: 0.82em;
+}
+
+/* Preferences dialog */
+.xmint-prefs-status {
+    color: @insensitive_fg_color;
+    font-size: 0.88em;
+}
+
+.xmint-prefs-hint {
+    color: @insensitive_fg_color;
+    font-size: 0.86em;
+}

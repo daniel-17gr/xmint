@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=xmint
+GenericName=Clipboard Manager
+Comment=Native clipboard history manager for Linux Mint Cinnamon
+Exec=xmint
+Icon=xsi-edit-paste-symbolic
+Terminal=false
+Categories=Utility;GTK;
+Keywords=clipboard;history;paste;copy;snippets;
+StartupNotify=false
